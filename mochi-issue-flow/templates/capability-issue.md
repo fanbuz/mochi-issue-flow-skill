@@ -14,14 +14,22 @@
 - Route: L1 / L2 / L3
 - Driver: {owner}
 - Acceptance owner: {owner}
-- Related flow/card: {URL or `not created`}
+- Parent or tracking carrier: {full URL or `not applicable`}
 
-## Acceptance criteria
+## Implementation checklist
 
-- [ ] {observable result}
-- [ ] {required verification evidence}
+- [ ] {deliverable implementation action}
+
+## Dependencies checklist
+
+- [ ] {dependency and the condition that releases this work; use a full carrier URL for cross-repository work}
+
+## Verification checklist
+
+- [ ] {observable, reproducible result}
+- [ ] {verification evidence is recorded on this carrier or a linked carrier}
 - [ ] Relevant linked carriers have current-state backlinks.
 
-## Risks and dependencies
+## Risks
 
-- {dependency, owner, and recovery condition}
+- {risk, owner, and recovery condition}

@@ -4,6 +4,43 @@ These templates are intentionally carrier-neutral. Replace "issue" with ticket, 
 
 For V3 staged multi-repository work, use `../templates/flow-card-comment.md` as the one canonical current-state record; use `../templates/capability-issue.md`, `../templates/migration-issue.md`, `../templates/evidence-comment.md`, and `../templates/delivery-packet.json` for supporting artifacts.
 
+## Executable Issue Contract
+
+Use `../templates/capability-issue.md` for implementation work and `../templates/migration-issue.md` for protocol or carrier migration. A capability issue must contain these sections, each with at least one checkbox:
+
+```md
+## Implementation checklist
+
+- [ ] A deliverable implementation action
+
+## Dependencies checklist
+
+- [ ] A prerequisite with its release condition
+
+## Verification checklist
+
+- [ ] An observable, reproducible result
+```
+
+Migration issues additionally require a `## Closeout checklist` with at least one checkbox. Use ordinary prose or ordinary lists for the goal, scope, stable design rules, field definitions, non-goals, and risks. Do not use an ordinary bullet inside a checklist section as a substitute for a trackable action.
+
+New issue bodies use `- [ ]`. Mark an item `- [x]` only when linked or recorded implementation, runtime, data, or explicit approval evidence supports it. Verification items describe an outcome, not only an activity such as “development completed”. Cross-repository dependencies use a full carrier URL and explain the required capability or release condition; a bare `#123` is insufficient.
+
+For a linked child carrier, record its parent or tracking carrier URL in the body. An L1 carrier that has no parent may write `not applicable` instead. Before creating or updating a carrier, and after rereading the persisted body, validate it:
+
+```bash
+python3 scripts/validate_issue_body.py --type capability ISSUE_BODY.md
+python3 scripts/validate_issue_body.py --type migration ISSUE_BODY.md
+```
+
+For a linked child, also require the known parent URL:
+
+```bash
+python3 scripts/validate_issue_body.py --type capability --parent-url PARENT_URL ISSUE_BODY.md
+```
+
+Validation failure is a stop condition for the carrier write result. Repair and rerun the validation; do not report the issue as created or updated while it fails.
+
 ## Recognition Card
 
 ```md
