@@ -99,6 +99,6 @@ Public templates must stay carrier-neutral: do not include private repositories,
 
 ## Executable issue gates
 
-When creating or updating an executable issue-like carrier, load `references/templates.md` and use its matching template. Capability work must use separate implementation, dependency, and verification checklists; migration work must also have a closeout checklist. Keep goals, scope, stable rules, and risks as ordinary prose or ordinary lists rather than completion signals.
+When creating or updating an executable issue-like carrier, load `references/templates.md` and use its matching template. Issue bodies default to Chinese; do not produce bilingual variants unless the user explicitly asks. Capability work must use separate implementation, dependency, and verification checklists; migration work must also have a closeout checklist. Keep goals, scope, stable rules, and risks as ordinary prose or ordinary lists rather than completion signals.
 
 Before an external carrier write and again after reading the saved body, run `scripts/validate_issue_body.py`. A validation failure blocks the write result: fix the body and revalidate instead of reporting the issue as created or updated. Use full carrier URLs for cross-repository dependencies. New bodies start unchecked; only mark an item complete when its supporting evidence is available.

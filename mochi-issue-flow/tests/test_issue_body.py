@@ -9,51 +9,51 @@ sys.path.insert(0, str(SCRIPT_DIR))
 from validate_issue_body import validate
 
 
-VALID_CAPABILITY = """# Capability: Example
+VALID_CAPABILITY = """# 能力：示例
 
-## Goal
+## 目标
 
-Deliver a stable example.
+交付稳定的示例能力。
 
-## Parent or tracking carrier
+## 父任务或跟踪载体
 
 https://example.com/owner/repo/issues/1
 
-## Implementation checklist
+## 实施 checklist
 
-- [ ] Add the supported capability.
+- [ ] 增加受支持的能力。
 
-## Dependencies checklist
+## 依赖 checklist
 
-- [ ] [Upstream issue](https://example.com/owner/other/issues/2) supplies the required API.
+- [ ] [上游 issue](https://example.com/owner/other/issues/2) 提供所需接口。
 
-## Verification checklist
+## 验证 checklist
 
-- [ ] Repeating the request yields the same observable result.
+- [ ] 重复请求得到相同的可观察结果。
 """
 
 
-VALID_MIGRATION = """# Migration: v1 to v2
+VALID_MIGRATION = """# 迁移：v1 至 v2
 
-## Purpose
+## 目的
 
-Move the current state safely.
+安全迁移当前状态。
 
-## Implementation checklist
+## 实施 checklist
 
-- [ ] Freeze the source snapshot.
+- [ ] 冻结源端快照。
 
-## Dependencies checklist
+## 依赖 checklist
 
-- [ ] The source owner approves the cutover window.
+- [ ] 源端责任方批准切换窗口。
 
-## Verification checklist
+## 验证 checklist
 
-- [ ] Existing links resolve to the canonical target.
+- [ ] 既有链接解析到权威目标。
 
-## Closeout checklist
+## 关单 checklist
 
-- [ ] Migration evidence is recorded on the canonical carrier.
+- [ ] 迁移证据已记录在权威载体。
 """
 
 
@@ -69,47 +69,47 @@ class IssueBodyValidationTest(unittest.TestCase):
         )
 
     def test_accepts_standalone_l1_capability_body(self):
-        body = VALID_CAPABILITY.replace("https://example.com/owner/repo/issues/1", "not applicable")
+        body = VALID_CAPABILITY.replace("https://example.com/owner/repo/issues/1", "不适用")
 
         self.assertEqual([], validate(body, "capability"))
 
     def test_migration_requires_closeout_checklist(self):
-        body = VALID_MIGRATION.replace("## Closeout checklist\n\n- [ ] Migration evidence is recorded on the canonical carrier.\n", "")
+        body = VALID_MIGRATION.replace("## 关单 checklist\n\n- [ ] 迁移证据已记录在权威载体。\n", "")
 
-        self.assertIn("missing required section: Closeout checklist", validate(body, "migration"))
+        self.assertIn("缺少必需章节：关单 checklist", validate(body, "migration"))
 
     def test_rejects_plain_bullet_in_checklist_section(self):
         body = VALID_CAPABILITY.replace(
-            "- [ ] Add the supported capability.",
-            "- Add the supported capability.",
+            "- [ ] 增加受支持的能力。",
+            "- 增加受支持的能力。",
         )
 
         self.assertIn(
-            "section has no checkbox: Implementation checklist",
+            "章节中没有 checkbox：实施 checklist",
             validate(body, "capability"),
         )
         self.assertIn(
-            "plain bullet in checklist section Implementation checklist: - Add the supported capability.",
+            "checklist 章节中存在普通项目符号 实施 checklist：- 增加受支持的能力。",
             validate(body, "capability"),
         )
 
     def test_rejects_checked_item_without_evidence_override(self):
-        body = VALID_CAPABILITY.replace("- [ ] Add the supported capability.", "- [x] Add the supported capability.")
+        body = VALID_CAPABILITY.replace("- [ ] 增加受支持的能力。", "- [x] 增加受支持的能力。")
 
         self.assertIn(
-            "checked item requires --allow-checked: - [x] Add the supported capability.",
+            "已勾选项需要 --allow-checked：- [x] 增加受支持的能力。",
             validate(body, "capability"),
         )
         self.assertEqual([], validate(body, "capability", allow_checked=True))
 
     def test_rejects_short_dependency_reference(self):
         body = VALID_CAPABILITY.replace(
-            "[Upstream issue](https://example.com/owner/other/issues/2)",
-            "Upstream issue #2",
+            "[上游 issue](https://example.com/owner/other/issues/2)",
+            "上游 issue #2",
         )
 
         self.assertIn(
-            "dependency carrier must use a full URL: - [ ] Upstream issue #2 supplies the required API.",
+            "依赖载体必须使用完整 URL：- [ ] 上游 issue #2 提供所需接口。",
             validate(body, "capability"),
         )
 

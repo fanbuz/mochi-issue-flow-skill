@@ -4,42 +4,42 @@ These templates are intentionally carrier-neutral. Replace "issue" with ticket, 
 
 For V3 staged multi-repository work, use `../templates/flow-card-comment.md` as the one canonical current-state record; use `../templates/capability-issue.md`, `../templates/migration-issue.md`, `../templates/evidence-comment.md`, and `../templates/delivery-packet.json` for supporting artifacts.
 
-## Executable Issue Contract
+## 可执行 Issue 约定
 
-Use `../templates/capability-issue.md` for implementation work and `../templates/migration-issue.md` for protocol or carrier migration. A capability issue must contain these sections, each with at least one checkbox:
+Issue 正文默认使用中文；除非用户明确要求，否则不生成双语或英文正文。实施工作使用 `../templates/capability-issue.md`，协议或载体迁移使用 `../templates/migration-issue.md`。能力 issue 必须包含以下章节，且每个章节至少有一个 checkbox：
 
 ```md
-## Implementation checklist
+## 实施 checklist
 
-- [ ] A deliverable implementation action
+- [ ] 可交付的实施动作
 
-## Dependencies checklist
+## 依赖 checklist
 
-- [ ] A prerequisite with its release condition
+- [ ] 前置条件及其解除条件
 
-## Verification checklist
+## 验证 checklist
 
-- [ ] An observable, reproducible result
+- [ ] 可观察、可复现的结果
 ```
 
-Migration issues additionally require a `## Closeout checklist` with at least one checkbox. Use ordinary prose or ordinary lists for the goal, scope, stable design rules, field definitions, non-goals, and risks. Do not use an ordinary bullet inside a checklist section as a substitute for a trackable action.
+迁移 issue 还必须包含至少一个 checkbox 的 `## 关单 checklist`。目标、范围、稳定设计规则、字段定义、非目标和风险使用普通陈述或普通列表；不得在 checklist 章节中使用普通项目符号代替可追踪动作。
 
-New issue bodies use `- [ ]`. Mark an item `- [x]` only when linked or recorded implementation, runtime, data, or explicit approval evidence supports it. Verification items describe an outcome, not only an activity such as “development completed”. Cross-repository dependencies use a full carrier URL and explain the required capability or release condition; a bare `#123` is insufficient.
+新建 issue 正文默认使用 `- [ ]`。只有存在已关联或已记录的实施、运行、数据或明确审批证据时，才使用 `- [x]`。验证项描述结果，而不是“完成开发”这类过程活动。跨仓依赖使用完整载体 URL，并说明所需能力或解除条件；不能只写 `#123`。
 
-For a linked child carrier, record its parent or tracking carrier URL in the body. An L1 carrier that has no parent may write `not applicable` instead. Before creating or updating a carrier, and after rereading the persisted body, validate it:
+关联子载体应在正文中记录父任务或跟踪载体 URL；没有父任务的 L1 载体可以填写“不适用”。创建或更新载体前，以及回读已保存正文后，均需校验：
 
 ```bash
 python3 scripts/validate_issue_body.py --type capability ISSUE_BODY.md
 python3 scripts/validate_issue_body.py --type migration ISSUE_BODY.md
 ```
 
-For a linked child, also require the known parent URL:
+关联子载体还应传入已知父任务 URL：
 
 ```bash
 python3 scripts/validate_issue_body.py --type capability --parent-url PARENT_URL ISSUE_BODY.md
 ```
 
-Validation failure is a stop condition for the carrier write result. Repair and rerun the validation; do not report the issue as created or updated while it fails.
+校验失败即代表载体写入结果不成立。修复后重新校验；在校验通过前，不得汇报 issue 已创建或已更新。
 
 ## Recognition Card
 

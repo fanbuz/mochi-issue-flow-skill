@@ -15,15 +15,15 @@ FULL_URL_RE = re.compile(r"https?://[^\s)]+")
 
 REQUIRED_SECTIONS = {
     "capability": (
-        "Implementation checklist",
-        "Dependencies checklist",
-        "Verification checklist",
+        "实施 checklist",
+        "依赖 checklist",
+        "验证 checklist",
     ),
     "migration": (
-        "Implementation checklist",
-        "Dependencies checklist",
-        "Verification checklist",
-        "Closeout checklist",
+        "实施 checklist",
+        "依赖 checklist",
+        "验证 checklist",
+        "关单 checklist",
     ),
 }
 
@@ -55,26 +55,26 @@ def validate(
     for name in REQUIRED_SECTIONS[issue_type]:
         lines = sections.get(name)
         if lines is None:
-            errors.append(f"missing required section: {name}")
+            errors.append(f"缺少必需章节：{name}")
             continue
 
         checkboxes = [line for line in lines if CHECKBOX_RE.match(line)]
         if not checkboxes:
-            errors.append(f"section has no checkbox: {name}")
+            errors.append(f"章节中没有 checkbox：{name}")
         for line in lines:
             if PLAIN_BULLET_RE.match(line):
-                errors.append(f"plain bullet in checklist section {name}: {line.strip()}")
+                errors.append(f"checklist 章节中存在普通项目符号 {name}：{line.strip()}")
             match = CHECKBOX_RE.match(line)
             if match and match.group(1).lower() == "x" and not allow_checked:
-                errors.append(f"checked item requires --allow-checked: {line.strip()}")
+                errors.append(f"已勾选项需要 --allow-checked：{line.strip()}")
 
     if parent_url and parent_url not in markdown:
-        errors.append("parent or tracking carrier URL is missing from body")
+        errors.append("正文缺少父任务或跟踪载体 URL")
 
-    dependency_lines = sections.get("Dependencies checklist", [])
+    dependency_lines = sections.get("依赖 checklist", [])
     for line in dependency_lines:
         if CHECKBOX_RE.match(line) and re.search(r"(?<!\w)#\d+\b", line) and not FULL_URL_RE.search(line):
-            errors.append(f"dependency carrier must use a full URL: {line.strip()}")
+            errors.append(f"依赖载体必须使用完整 URL：{line.strip()}")
 
     return errors
 

@@ -1,35 +1,35 @@
-# Capability: {capability name}
+# 能力：{能力名称}
 
-## Goal
+## 目标
 
-{user-visible capability and why it is needed}
+{面向用户的能力及其必要性}
 
-## Scope
+## 范围
 
-- In scope: {included behaviour}
-- Out of scope: {explicit exclusions}
+- 包含：{本次覆盖的行为}
+- 不包含：{明确排除的行为}
 
-## Delivery model
+## 交付方式
 
-- Route: L1 / L2 / L3
-- Driver: {owner}
-- Acceptance owner: {owner}
-- Parent or tracking carrier: {full URL or `not applicable`}
+- 路线：L1 / L2 / L3
+- 负责方：{owner}
+- 验收方：{owner}
+- 父任务或跟踪载体：{完整 URL 或 `不适用`}
 
-## Implementation checklist
+## 实施 checklist
 
-- [ ] {deliverable implementation action}
+- [ ] {可交付的实施动作}
 
-## Dependencies checklist
+## 依赖 checklist
 
-- [ ] {dependency and the condition that releases this work; use a full carrier URL for cross-repository work}
+- [ ] {依赖项及其解除条件；跨仓依赖使用完整载体 URL}
 
-## Verification checklist
+## 验证 checklist
 
-- [ ] {observable, reproducible result}
-- [ ] {verification evidence is recorded on this carrier or a linked carrier}
-- [ ] Relevant linked carriers have current-state backlinks.
+- [ ] {可观察、可复现的结果}
+- [ ] {验证证据已记录在当前或关联载体中}
+- [ ] 关联载体已回填当前状态链接。
 
-## Risks
+## 风险
 
-- {risk, owner, and recovery condition}
+- {风险、责任方和恢复条件}

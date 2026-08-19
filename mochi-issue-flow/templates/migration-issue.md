@@ -1,37 +1,37 @@
-# Migration: {from protocol/version} to {to protocol/version}
+# 迁移：{源协议/版本} 至 {目标协议/版本}
 
-## Purpose
+## 目的
 
-{What changes and the compatibility outcome}
+{变更内容和兼容性结果}
 
-## Migration scope
+## 迁移范围
 
-- Source carriers/artifacts: {list}
-- Canonical target: {new carrier or Flow Card}
-- Compatibility window: {dates or release versions}
-- Parent or tracking carrier: {full URL or `not applicable`}
+- 源载体/产物：{列表}
+- 权威目标：{新载体或 Flow Card}
+- 兼容窗口：{日期或发布版本}
+- 父任务或跟踪载体：{完整 URL 或 `不适用`}
 
-## Implementation checklist
+## 实施 checklist
 
-- [ ] Freeze the source current-state snapshot.
-- [ ] Create and validate the target state.
-- [ ] Add bidirectional links and migration evidence.
-- [ ] Move active ownership after acceptance.
-- [ ] Retain the source as an archived pointer; do not leave two authorities.
+- [ ] 冻结源端当前状态快照。
+- [ ] 创建并校验目标状态。
+- [ ] 添加双向链接和迁移证据。
+- [ ] 验收后转移活跃责任。
+- [ ] 将源端保留为归档指针，不保留两个权威源。
 
-## Dependencies checklist
+## 依赖 checklist
 
-- [ ] {source owner, access, approval, or compatibility condition needed to begin}
+- [ ] {开始迁移所需的源端责任方、访问权限、审批或兼容性条件}
 
-## Verification checklist
+## 验证 checklist
 
-- [ ] One carrier/comment is authoritative after cutover.
-- [ ] Registry state is bound to the canonical revision, or has an approved waiver.
-- [ ] Existing links resolve to the new current-state record.
-- [ ] Rollback owner and condition are recorded.
+- [ ] 切换后只有一个载体/评论为权威源。
+- [ ] Registry 状态绑定权威 revision，或已记录批准的豁免。
+- [ ] 既有链接均解析到新的当前状态记录。
+- [ ] 已记录回滚责任方和触发条件。
 
-## Closeout checklist
+## 关单 checklist
 
-- [ ] Migration evidence is recorded on the canonical carrier.
-- [ ] Linked carriers have their current outcome and next owner recorded.
-- [ ] The closeout audit passes, or an approved exception is recorded.
+- [ ] 迁移证据已记录在权威载体。
+- [ ] 关联载体已记录当前结论和下一责任方。
+- [ ] 关单审计已通过，或已记录批准的例外。
